@@ -1,0 +1,19 @@
+[project]
+name = "back-end-umisumi"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Abraham089",email = "abrahamgb274@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi (>=0.129.0,<0.130.0)"
+]
+
+[tool.poetry]
+packages = [{include = "back_end_umisumi", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
