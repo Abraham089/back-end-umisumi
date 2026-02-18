@@ -4,7 +4,7 @@
 <p>Recuerden crear sus variables de entorno (es decir su archivo .env), igualmente esta el .env.example para que usen como plantilla</p>
 
 <h2>Link de la documentacion</h2>
-<p>https://docs.google.com/document/d/1DqNs-AhfhlJixr7lgXD3UAwppFLTchP7NO8u-DrNqQA/edit?usp=sharing</p>
+<p>https://docs.google.com/document/d/1_19bgrwKIy5Gc4RId9B6V-AjsQSfp7FjxfNl68Ec8xg/edit?usp=sharing</p>
 
 <h2>BD</h2>
 <p>Se va a usar docker para la bd, por lo que se añade la imagen del contenedor, recuerden levantarlo para usar la bd, esta va a estar dentro de la carpeta database(los scripts para la bd estan en la carpeta de scripts)</p>
