@@ -10,7 +10,7 @@ class ProductCreate(SQLModel):
    sale_price: float
    current_stock: int
    minimum_stock: int
-   category: int
+   id_category: int
 
 class ProductUpdate(SQLModel):
    name: str | None = None
@@ -18,7 +18,7 @@ class ProductUpdate(SQLModel):
    sale_price: float | None = None
    current_stock: int | None = None
    minimum_stock: int | None = None
-   category: int | None = None
+   id_category: int | None = None
 
 class Product(SQLModel, table=True):
   id: int | None = Field(default=None, primary_key=True)

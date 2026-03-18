@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
+from ..database.models.product import ProductCreate
 from sqlmodel import Session
-from ..database import get_session
-from .helpers.product_helper import Product_helper
+from ..database.database import get_session
+from .helpers.product_helper import ProductHelper
 
 router = APIRouter(
   prefix="/products",
@@ -9,7 +10,7 @@ router = APIRouter(
   responses= {404: {"description": "not found"}}
 )
 
-helper = Product_helper()
+helper = ProductHelper()
 
 @router.get("/")
 async def read_products(session: Session = Depends(get_session)):
@@ -33,6 +34,19 @@ async def read_product_by_id(id_product: int, session: Session = Depends(get_ses
     "status": "success",
     "data": {
       "product" : product,
+    },
+    "errors": []
+  }
+
+@router.post("/")
+async def create_new_product(product_data: ProductCreate, session: Session = Depends(get_session)):
+   saved_product = helper.createProduct(product_data, session)
+   if not saved_product:
+      raise HTTPException(status_code=400, detail="No se pudo crear el producto")
+   return{
+    "status": "success",
+    "data": {
+      "product" : saved_product,
     },
     "errors": []
   }
