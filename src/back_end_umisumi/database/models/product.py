@@ -4,6 +4,22 @@ from typing import Optional, TYPE_CHECKING
 if TYPE_CHECKING:
     from .category import Category
 
+class ProductCreate(SQLModel):
+   name: str
+   description: str
+   sale_price: float
+   current_stock: int
+   minimum_stock: int
+   category: int
+
+class ProductUpdate(SQLModel):
+   name: str | None = None
+   description: str | None = None
+   sale_price: float | None = None
+   current_stock: int | None = None
+   minimum_stock: int | None = None
+   category: int | None = None
+
 class Product(SQLModel, table=True):
   id: int | None = Field(default=None, primary_key=True)
   name: str = Field(unique=True, index=True)
