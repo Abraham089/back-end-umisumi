@@ -16,3 +16,9 @@ if __name__ == "__main__":
 def get_session():
     with Session(engine) as session:
         yield session
+
+def save(session: Session, model_instance):
+    session.add(model_instance)
+    session.commit()
+    session.refresh(model_instance)
+    return model_instance
