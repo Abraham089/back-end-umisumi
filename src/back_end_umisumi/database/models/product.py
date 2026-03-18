@@ -29,4 +29,4 @@ class Product(SQLModel, table=True):
   minimum_stock: int
 
   id_category: int = Field(foreign_key="category.id")
-  category: Optional["Category"] = Relationship(back_populates="product")
+  category: Optional["Category"] = Relationship(back_populates="products")
