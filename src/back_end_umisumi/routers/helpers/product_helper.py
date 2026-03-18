@@ -1,6 +1,7 @@
 from sqlmodel import Session, select
 from ...database.models.product import Product
 
+
 class Product_helper:
   def get_all_products(self, session: Session):
     products = select(Product)

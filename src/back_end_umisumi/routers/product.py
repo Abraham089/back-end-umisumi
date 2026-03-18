@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session
-from ..database import get_session
+from ..database.database import get_session
 from .helpers.product_helper import Product_helper
 
 router = APIRouter(
