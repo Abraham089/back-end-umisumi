@@ -50,3 +50,29 @@ async def create_new_product(product_data: ProductCreate, session: Session = Dep
     },
     "errors": []
   }
+
+@router.delete("/{id_product}")
+async def delete_product_id(id_product: int, session: Session = Depends(get_session)):
+  deleted_product = helper.deleteProductID(id_product, session)
+  if not deleted_product:
+      raise HTTPException(status_code=404, detail="No se pudo encontrar o eliminar el producto")
+  return{
+      "status": "success",
+      "data": {
+          "product" : deleted_product,
+      },
+      "errors": []
+  }
+
+@router.delete("/delete/{name_product}")
+async def delete_product_by_name(name_product: str, session: Session = Depends(get_session)):
+    deleted_product = helper.deleteProductByName(name_product, session)
+    if not deleted_product:
+        raise HTTPException(status_code=404, detail="No se pudo encontrar o eliminar el producto")
+    return{
+        "status": "success",
+        "data": {
+            "product" : deleted_product,
+        },
+        "errors": []
+    }
