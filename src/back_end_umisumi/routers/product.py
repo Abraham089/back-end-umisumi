@@ -12,17 +12,17 @@ router = APIRouter(
 
 helper = ProductHelper()
 
-@router.get("/")
-async def read_products(session: Session = Depends(get_session)):
-  products = helper.get_all_products(session)
-  return{
-    "status": "success",
-    "data": {
-      "products" : products,
-      "total" : len(products)
-    },
-    "errors": []
-  }
+# @router.get("/")
+# async def read_products(session: Session = Depends(get_session)):
+#   products = helper.get_all_products(session)
+#   return{
+#     "status": "success",
+#     "data": {
+#       "products" : products,
+#       "total" : len(products)
+#     },
+#     "errors": []
+#   }
 
 @router.get("/{id_product}")
 async def read_product_by_id(id_product: int, session: Session = Depends(get_session)):
@@ -34,6 +34,20 @@ async def read_product_by_id(id_product: int, session: Session = Depends(get_ses
     "status": "success",
     "data": {
       "product" : product,
+    },
+    "errors": []
+  }
+
+@router.get("/")
+async def read_product_by_name(product_name: str | None = None, session: Session = Depends(get_session)):
+  if product_name:
+    products = helper.get_product_by_name(product_name, session)
+  else:
+    products = helper.get_all_products(session)
+  return{
+    "status": "success",
+    "data": {
+      "product" : products,
     },
     "errors": []
   }

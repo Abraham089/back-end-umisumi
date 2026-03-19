@@ -17,6 +17,11 @@ class ProductHelper:
       raise HTTPException(status_code=400, detail="El producto no existe")
     return product
   
+  def get_product_by_name(self, product_name: str, session: Session):
+    searching = f"%{product_name}%"
+    products = select(Product).where(Product.name.ilike(searching))
+    return session.exec(products).all()
+  
   def createProduct(self, product_data: ProductCreate, session: Session):
     category_helper.get_category(product_data.id_category, session)
     new_product = Product.model_validate(product_data)
