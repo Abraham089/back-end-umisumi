@@ -7,6 +7,7 @@ if TYPE_CHECKING:
 class ProductCreate(SQLModel):
    name: str
    description: str
+   img: str
    sale_price: float
    current_stock: int
    minimum_stock: int
@@ -15,6 +16,7 @@ class ProductCreate(SQLModel):
 class ProductUpdate(SQLModel):
    name: str | None = None
    description: str | None = None
+   img: str | None = None
    sale_price: float | None = None
    current_stock: int | None = None
    minimum_stock: int | None = None
@@ -24,6 +26,7 @@ class Product(SQLModel, table=True):
   id: int | None = Field(default=None, primary_key=True)
   name: str = Field(unique=True, index=True)
   description: str
+  img: str
   sale_price: float
   current_stock: int
   minimum_stock: int

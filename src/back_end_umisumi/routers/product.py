@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from ..database.models.product import ProductCreate
 from sqlmodel import Session
+from starlette import status
 from ..database.database import get_session
-from .helpers.product_helper import ProductHelper
+from .services.product_service import ProductService
 
 router = APIRouter(
   prefix="/products",
@@ -10,57 +11,31 @@ router = APIRouter(
   responses= {404: {"description": "not found"}}
 )
 
-helper = ProductHelper()
+service = ProductService()
 
-# @router.get("/")
-# async def read_products(session: Session = Depends(get_session)):
-#   products = helper.get_all_products(session)
-#   return{
-#     "status": "success",
-#     "data": {
-#       "products" : products,
-#       "total" : len(products)
-#     },
-#     "errors": []
-#   }
-
-@router.get("/{id_product}")
+@router.get("/{id_product}", status_code=status.HTTP_200_OK)
 async def read_product_by_id(id_product: int, session: Session = Depends(get_session)):
-  product = helper.get_product(id_product, session)
+  product = service.get_product(id_product, session)
   if not product:
-      raise HTTPException(status_code=404, detail="Producto no encontrado")
+      raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Producto no encontrado")
   
-  return{
-    "status": "success",
-    "data": {
-      "product" : product,
-    },
-    "errors": []
-  }
+  return product
 
-@router.get("/")
+@router.get("/", status_code=status.HTTP_200_OK)
 async def read_product_by_name(product_name: str | None = None, session: Session = Depends(get_session)):
   if product_name:
-    products = helper.get_product_by_name(product_name, session)
+    products = service.get_product_by_name(product_name, session)
   else:
-    products = helper.get_all_products(session)
-  return{
-    "status": "success",
-    "data": {
-      "product" : products,
-    },
-    "errors": []
-  }
+    products = service.get_all_products(session)
+  return products
 
-@router.post("/")
+@router.post("/", status_code=status.HTTP_201_CREATED)
 async def create_new_product(product_data: ProductCreate, session: Session = Depends(get_session)):
-   saved_product = helper.createProduct(product_data, session)
+   saved_product = service.createProduct(product_data, session)
    if not saved_product:
       raise HTTPException(status_code=400, detail="No se pudo crear el producto")
-   return{
-    "status": "success",
-    "data": {
-      "product" : saved_product,
-    },
-    "errors": []
-  }
+   return saved_product
+   
+@router.delete("/", status_code=status.HTTP_200_OK)
+async def delete_product_by_id(id: int, session: Session = Depends(get_session)):
+   service.deleteProduct(id, session)
