@@ -3,7 +3,7 @@ from ...database.models.category import Category, CategoryCreate
 from fastapi import HTTPException
 from ...database.database import save
 
-class CategoryHelper:
+class CategoryService:
   def get_all_categories(self, session: Session):
     categories = select(Category)
     return session.exec(categories).all()
