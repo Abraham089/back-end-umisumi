@@ -35,7 +35,7 @@ class ProductService:
     session.commit()
     return id_product
 
-  def putProduct(self, id_product: int, session: Session, product_data: ProductUpdate):
+  def editProduct(self, id_product: int, product_data: ProductUpdate, session: Session):
     edited_product = self.get_product(id_product, session)
     if not edited_product:
       return None

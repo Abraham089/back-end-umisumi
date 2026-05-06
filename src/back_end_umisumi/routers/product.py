@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
-from ..database.models.product import ProductCreate
+from ..database.models.product import ProductCreate, ProductUpdate
 from sqlmodel import Session
 from starlette import status
 from ..database.database import get_session
@@ -44,8 +44,7 @@ async def delete_product_by_id(id_product: int, session: Session = Depends(get_s
    return id_product
 
 @router.put("/{id_product}", status_code=status.HTTP_204_NO_CONTENT)
-async def edit_product_by_id(id_product: int, session: Session = Depends(get_session)):
-   edited_product = service.deleteProduct(id_product, session)
+async def edit_product_by_id(id_product: int, product_data: ProductUpdate, session: Session = Depends(get_session)):
+   edited_product = service.editProduct(id_product, product_data, session)
    if not edited_product:
       raise HTTPException(status_code=404, detail="No se encontro producto a editar")
-   return edited_product
