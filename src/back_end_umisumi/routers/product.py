@@ -36,6 +36,16 @@ async def create_new_product(product_data: ProductCreate, session: Session = Dep
       raise HTTPException(status_code=400, detail="No se pudo crear el producto")
    return saved_product
    
-@router.delete("/", status_code=status.HTTP_200_OK)
-async def delete_product_by_id(id: int, session: Session = Depends(get_session)):
-   service.deleteProduct(id, session)
+@router.delete("/{id_product}", status_code=status.HTTP_200_OK)
+async def delete_product_by_id(id_product: int, session: Session = Depends(get_session)):
+   deleted_product = service.deleteProduct(id_product, session)
+   if not deleted_product:
+      raise HTTPException(status_code=404, detail="No se encontro producto a editar")
+   return id_product
+
+@router.put("/{id_product}", status_code=status.HTTP_204_NO_CONTENT)
+async def edit_product_by_id(id_product: int, session: Session = Depends(get_session)):
+   edited_product = service.deleteProduct(id_product, session)
+   if not edited_product:
+      raise HTTPException(status_code=404, detail="No se encontro producto a editar")
+   return edited_product
