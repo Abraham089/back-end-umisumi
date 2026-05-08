@@ -1,6 +1,6 @@
 from sqlmodel import Session, select
 from ...database.models.product import Product, ProductCreate
-from ...database.database import save
+from ...database.database import save, delete
 from .category_helper import CategoryHelper
 from fastapi import HTTPException
 
@@ -21,3 +21,8 @@ class ProductHelper:
     category_helper.get_category(product_data.id_category, session)
     new_product = Product.model_validate(product_data)
     return save(session, new_product)
+  
+  def delete_product(self, id_product: int, session: Session):
+    product = self.get_product(id_product, session)
+    delete(session, product)
+    return product
