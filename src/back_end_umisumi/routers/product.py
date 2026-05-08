@@ -50,15 +50,3 @@ async def create_new_product(product_data: ProductCreate, session: Session = Dep
     },
     "errors": []
   }
-
-@router.delete("/{id_product}")
-async def delete_product(id_product: int, session: Session = Depends(get_session)):
-    deleted_product = helper.delete_product(id_product, session)
-
-    return {
-        "status": "success",
-        "data": {
-            "product": deleted_product
-        },
-        "errors": []
-    }
