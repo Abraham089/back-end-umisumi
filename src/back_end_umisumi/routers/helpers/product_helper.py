@@ -1,6 +1,6 @@
 from sqlmodel import Session, select
 from ...database.models.product import Product, ProductCreate
-from ...database.database import save, delete
+from ...database.database import save
 from .category_helper import CategoryHelper
 from fastapi import HTTPException
 
