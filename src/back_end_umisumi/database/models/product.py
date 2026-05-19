@@ -14,6 +14,7 @@ class ProductCreate(SQLModel):
    id_category: int
 
 class ProductUpdate(SQLModel):
+   id: int
    name: str | None = None
    description: str | None = None
    img: str | None = None
