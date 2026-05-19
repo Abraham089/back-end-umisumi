@@ -1,5 +1,5 @@
 from sqlmodel import Session, select
-from ...database.models.product import Product, ProductCreate
+from ...database.models.product import Product, ProductCreate, ProductUpdate
 from ...database.database import save
 from .category_service import CategoryService
 from fastapi import HTTPException
@@ -27,7 +27,32 @@ class ProductService:
     new_product = Product.model_validate(product_data)
     return save(session, new_product)
   
-  def deleteProduct(self, id: int, session: Session):
-    product_to_delete = self.get_product(id, session)
+  def deleteProduct(self, id_product: int, session: Session):
+    product_to_delete = self.get_product(id_product, session)
+    if not product_to_delete:
+      return None
     session.delete(product_to_delete)
     session.commit()
+    return id_product
+
+  def editProduct(self, product_data: ProductUpdate, session: Session):
+    edited_product = self.get_product(product_data.id, session)
+    if not edited_product:
+      return None
+    
+    if product_data.name is not None:
+      edited_product.name = product_data.name
+    if product_data.description is not None:
+      edited_product.description = product_data.description
+    if product_data.img is not None:
+      edited_product.img = product_data.img
+    if product_data.sale_price is not None:
+      edited_product.sale_price = product_data.sale_price
+    if product_data.current_stock is not None:
+      edited_product.current_stock = product_data.current_stock
+    if product_data.minimum_stock is not None:
+      edited_product.minimum_stock = product_data.minimum_stock
+    if product_data.id_category is not None:
+      edited_product.id_category = product_data.id_category
+
+    return save(session, edited_product)
