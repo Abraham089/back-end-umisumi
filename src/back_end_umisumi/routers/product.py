@@ -48,3 +48,4 @@ async def edit_product_by_id(product_data: ProductUpdate, session: Session = Dep
    edited_product = service.editProduct(product_data, session)
    if not edited_product:
       raise HTTPException(status_code=404, detail="No se encontro producto a editar")
+   return edited_product
