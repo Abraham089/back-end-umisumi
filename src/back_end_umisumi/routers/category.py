@@ -16,10 +16,7 @@ service = CategoryService()
 @router.get("/", status_code=status.HTTP_200_OK)
 async def read_categories(session: Session = Depends(get_session)):
   categories = service.get_all_categories(session)
-  return{
-      "category" : categories,
-      "total" : len(categories)
-    }
+  return categories
 
 @router.get("/{id_category}", status_code=status.HTTP_200_OK)
 async def read_category_by_id(id_category: int, session: Session = Depends(get_session)):
