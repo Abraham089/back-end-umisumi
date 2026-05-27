@@ -1,6 +1,10 @@
 from sqlmodel import create_engine, SQLModel, Session
 from .models.category import Category
 from .models.product import Product
+from .models.user import User
+from .models.food_cart import FoodCart
+from .models.sale import Sale
+from .models.sale_detail import SaleDetail
 
 sqlite_file_name = "database.db"
 sqlite_url = f"sqlite:///{sqlite_file_name}"
