@@ -20,4 +20,4 @@ class FoodCart(SQLModel, table=True):
   id_seller: int = Field(foreign_key="user.id", unique=True)
   seller: "User" = Relationship(back_populates="food_cart")
 
-  sale: List["Sale"] = Relationship(back_populates="food_cart")
+  sales: List["Sale"] = Relationship(back_populates="food_cart")

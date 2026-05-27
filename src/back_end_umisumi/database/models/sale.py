@@ -1,9 +1,10 @@
 from sqlmodel import SQLModel, Field, Relationship
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 from datetime import datetime
 
 if TYPE_CHECKING:
     from .food_cart import FoodCart
+    from .sale_detail import SaleDetail
 
 class SaleCreate(SQLModel):
   date: datetime
@@ -21,4 +22,6 @@ class Sale(SQLModel, table=True):
   date: datetime = Field(default_factory=datetime.utcnow)
   total_price: float
   id_food_cart: int = Field(foreign_key="foodcart.id")
-  food_cart: "FoodCart" = Relationship(back_populates="sale")
+  food_cart: "FoodCart" = Relationship(back_populates="sales")
+
+  sale_details: List["SaleDetail"] = Relationship(back_populates="sale")

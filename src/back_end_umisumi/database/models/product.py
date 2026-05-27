@@ -1,8 +1,9 @@
 from sqlmodel import SQLModel, Field, Relationship
-from typing import Optional, TYPE_CHECKING
+from typing import Optional, TYPE_CHECKING, List
 
 if TYPE_CHECKING:
     from .category import Category
+    from .sale_detail import SaleDetail
 
 class ProductCreate(SQLModel):
    name: str
@@ -34,3 +35,4 @@ class Product(SQLModel, table=True):
 
   id_category: int = Field(foreign_key="category.id")
   category: Optional["Category"] = Relationship(back_populates="products")
+  sale_details: List["SaleDetail"] = Relationship(back_populates="product")
