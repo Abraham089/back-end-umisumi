@@ -2,7 +2,7 @@ from sqlmodel import SQLModel, Field, Relationship
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .users import User
+    from .user import User
 
 class FoodCartCreate(SQLModel):
   name: str
