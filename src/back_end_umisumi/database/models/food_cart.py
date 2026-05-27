@@ -1,8 +1,9 @@
 from sqlmodel import SQLModel, Field, Relationship
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 
 if TYPE_CHECKING:
     from .user import User
+    from .sale import Sale
 
 class FoodCartCreate(SQLModel):
   name: str
@@ -17,4 +18,6 @@ class FoodCart(SQLModel, table=True):
   id: int | None = Field(default=None, primary_key=True)
   name: str
   id_seller: int = Field(foreign_key="user.id", unique=True)
-  user: "User" = Relationship(back_populates="food_cart")
+  seller: "User" = Relationship(back_populates="food_cart")
+
+  sale: List["Sale"] = Relationship(back_populates="food_cart")

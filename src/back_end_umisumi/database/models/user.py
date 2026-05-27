@@ -1,5 +1,5 @@
 from sqlmodel import SQLModel, Field, Relationship
-from typing import TYPE_CHECKING
+from typing import Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .food_cart import FoodCart
@@ -29,4 +29,5 @@ class User(SQLModel, table=True):
   password_hash:str
   role: str
   is_active: bool
-  food_cart: "FoodCart" = Relationship(back_populates="user")
+  
+  food_cart: Optional["FoodCart"] = Relationship(back_populates="user")
