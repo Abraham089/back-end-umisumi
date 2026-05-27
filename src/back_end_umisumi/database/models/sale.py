@@ -4,13 +4,31 @@ from datetime import datetime
 
 if TYPE_CHECKING:
     from .food_cart import FoodCart
-    from .sale_detail import SaleDetail
+    from .sale_detail import SaleDetailCreate
 
 class SaleCreate(SQLModel):
   date: datetime
   total_price: float
   id_food_cart: int
 
+class SaleCreateModel(SaleCreate):
+   sale_details: List[SaleDetailCreate]
+
+   model_config ={
+      "json_schema_extra": {
+        "example": {
+          "date": "datetime",
+          "total_price": "float",
+          "id_food_cart": "int",
+          "sale_details": {
+              "address_1": "354 calle de ejemplo",
+              "city": "ciudad de ejemplo",
+              "country": "pais de ejemplo"
+              }
+          }
+      }
+   }
+  
 class SaleUpdate(SQLModel):
   id: int
   date: datetime | None = None

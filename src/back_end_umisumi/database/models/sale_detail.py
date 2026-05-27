@@ -8,7 +8,6 @@ if TYPE_CHECKING:
 class SaleDetailCreate(SQLModel):
   quantity: int
   price_at_sale: float
-  id_sale: int
   id_product: int
 
 class SaleDetailUpdate(SQLModel):
