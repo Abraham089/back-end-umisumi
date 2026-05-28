@@ -5,9 +5,15 @@ if TYPE_CHECKING:
     from .sale import Sale
     from .product import Product
 
+class SaleDetailInSale(SQLModel):
+  quantity: int
+  price_at_sale: float
+  id_product: int
+
 class SaleDetailCreate(SQLModel):
   quantity: int
   price_at_sale: float
+  id_sale: int
   id_product: int
 
 class SaleDetailUpdate(SQLModel):

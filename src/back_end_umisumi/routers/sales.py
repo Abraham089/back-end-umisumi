@@ -1,8 +1,37 @@
 from fastapi import APIRouter, Depends, HTTPException
 from starlette import status
+from ..database.models.sale import SaleWithDetail, SaleResponse
+from .services.sale_service import SaleService
+from sqlmodel import Session
+from ..database.database import get_session
 
 router = APIRouter(
   prefix="/sales",
   tags=["sales"],
   responses= {404: {"description": "not found"}}
 )
+
+sale_service = SaleService()
+
+@router.post("/", status_code=status.HTTP_201_CREATED)
+async def create_new_sale(new_sale: SaleWithDetail, session: Session = Depends(get_session))-> SaleResponse:
+  sale, sale_details, errors = sale_service.create_sale(new_sale, session)
+  if not sale:
+    raise HTTPException(status_code=400, detail="No se pudo crear el la venta")
+  
+  if errors:
+    raise HTTPException(
+        status_code=status.HTTP_400_BAD_REQUEST,
+        detail={"message": "Algunos productos no se pudieron procesar", "failed_product_ids": errors}
+    )
+  
+  created_sale = SaleResponse(
+    id= sale.id,
+    date=sale.date,
+    total_price=sale.total_price,
+    id_food_cart=sale.id_food_cart,
+    sale_details=sale_details,
+    errors=errors
+  )
+
+  return created_sale

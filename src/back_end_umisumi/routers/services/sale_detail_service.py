@@ -15,5 +15,7 @@ class SaleDetailService:
 
   def create_sale_detail(self, sale_detail_data: SaleDetailCreate, session: Session):
     new_sale_detail = SaleDetail.model_validate(sale_detail_data)
+    if not new_sale_detail:
+      return None
     return save(session, new_sale_detail)
   
