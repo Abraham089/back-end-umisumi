@@ -7,7 +7,7 @@ if TYPE_CHECKING:
     from .sale_detail import SaleDetail, SaleDetailInSale
 
 class SaleCreate(SQLModel):
-  date: datetime
+  date: datetime | None = None
   total_price: float
   id_food_cart: int
 
