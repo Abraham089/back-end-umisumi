@@ -1,10 +1,10 @@
 from sqlmodel import SQLModel, Field, Relationship
 from typing import TYPE_CHECKING, List
 from datetime import datetime
+from .sale_detail import SaleDetail, SaleDetailInSale
 
 if TYPE_CHECKING:
     from .food_cart import FoodCart
-    from .sale_detail import SaleDetail, SaleDetailInSale
 
 class SaleCreate(SQLModel):
   date: datetime | None = None
