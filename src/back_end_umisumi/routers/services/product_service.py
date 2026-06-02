@@ -56,3 +56,18 @@ class ProductService:
       edited_product.id_category = product_data.id_category
 
     return save(session, edited_product)
+  
+  def subtract_stock(self, product_id: int, quantity: int, session: Session) -> bool:
+    product = session.get(Product, product_id)
+    if not product or product.current_stock < quantity:
+      return False
+        
+    product.current_stock -= quantity
+    session.add(product)
+    return True
+
+  def add_stock(self, product_id: int, quantity: int, session: Session):
+    product = session.get(Product, product_id)
+    if product:
+      product.current_stock += quantity
+    session.add(product)
