@@ -22,12 +22,12 @@ class ProductService:
     products = select(Product).where(Product.name.ilike(searching))
     return session.exec(products).all()
   
-  def createProduct(self, product_data: ProductCreate, session: Session):
+  def create_product(self, product_data: ProductCreate, session: Session):
     category_helper.get_category(product_data.id_category, session)
     new_product = Product.model_validate(product_data)
     return save(session, new_product)
   
-  def deleteProduct(self, id_product: int, session: Session):
+  def delete_product(self, id_product: int, session: Session):
     product_to_delete = self.get_product(id_product, session)
     if not product_to_delete:
       return None
@@ -35,7 +35,7 @@ class ProductService:
     session.commit()
     return id_product
 
-  def editProduct(self, product_data: ProductUpdate, session: Session):
+  def edit_product(self, product_data: ProductUpdate, session: Session):
     edited_product = self.get_product(product_data.id, session)
     if not edited_product:
       return None
