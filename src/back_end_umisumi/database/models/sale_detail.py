@@ -10,6 +10,9 @@ class SaleDetailInSale(SQLModel):
   price_at_sale: float
   id_product: int
 
+class SaleDetailResponse(SaleDetailInSale):
+  id: int
+
 class SaleDetailCreate(SQLModel):
   quantity: int
   price_at_sale: float
