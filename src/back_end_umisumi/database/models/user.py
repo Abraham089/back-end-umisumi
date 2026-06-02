@@ -30,4 +30,4 @@ class User(SQLModel, table=True):
   role: str
   is_active: bool
   
-  food_cart: Optional["FoodCart"] = Relationship(back_populates="user")
+  food_cart: Optional["FoodCart"] = Relationship(back_populates="seller")
