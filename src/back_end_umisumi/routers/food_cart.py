@@ -6,3 +6,7 @@ router = APIRouter(
   tags=["food_carts"],
   responses= {404: {"description": "not found"}}
 )
+
+@router.post("/")
+def create_food_cart():
+  

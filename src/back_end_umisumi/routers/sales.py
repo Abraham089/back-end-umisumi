@@ -35,3 +35,10 @@ async def create_new_sale(new_sale: SaleWithDetail, session: Session = Depends(g
   )
 
   return created_sale
+
+@router.delete("/")
+def delete_sale_by_id(id_sale: int, session: Session = Depends(get_session)):
+  deleted_sale = sale_service.delete_sale(id_sale, session)
+  if not deleted_sale:
+      raise HTTPException(status_code=404, detail="No se encontro venta a eliminar")
+  return id_sale

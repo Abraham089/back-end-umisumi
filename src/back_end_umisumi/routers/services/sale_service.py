@@ -49,3 +49,11 @@ class SaleService:
       session.rollback()
       return None, [], [0]
   
+  def delete_sale(self, id_sale: int, session: Session):
+    sale_detail_service.restore_stock_and_prepare_delete(id_sale, session)
+    sale_to_delete = self.get_sale(id_sale, session)
+    if not sale_to_delete:
+      return None
+    session.delete(sale_to_delete)
+    session.commit()
+    return id_sale
