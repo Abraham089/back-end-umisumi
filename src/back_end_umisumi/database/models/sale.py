@@ -1,10 +1,11 @@
 from sqlmodel import SQLModel, Field, Relationship
 from typing import TYPE_CHECKING, List
 from datetime import datetime
+from .sale_detail import SaleDetailResponse, SaleDetailInSale
 
 if TYPE_CHECKING:
     from .food_cart import FoodCart
-    from .sale_detail import SaleDetail, SaleDetailInSale
+    from .sale_detail import SaleDetail
 
 class SaleCreate(SQLModel):
   date: datetime
@@ -40,7 +41,7 @@ class SaleResponse(SQLModel):
     date: datetime
     total_price: float
     id_food_cart: int
-    sale_details: List[SaleDetail]
+    sale_details: List[SaleDetailResponse]
     errors: List[int]
 
 class Sale(SQLModel, table=True):
