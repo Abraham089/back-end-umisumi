@@ -16,14 +16,14 @@ sale_service = SaleService()
 @router.post("/", status_code=status.HTTP_201_CREATED)
 async def create_new_sale(new_sale: SaleWithDetail, session: Session = Depends(get_session))-> SaleResponse:
   sale, sale_details, errors = sale_service.create_sale(new_sale, session)
-  if not sale:
-    raise HTTPException(status_code=400, detail="No se pudo crear el la venta")
-  
-  if errors:
+  if errors and not sale:
     raise HTTPException(
         status_code=status.HTTP_400_BAD_REQUEST,
-        detail={"message": "Algunos productos no se pudieron procesar", "failed_product_ids": errors}
+        detail={"message": "No hay suficiente stock para completar la orden", "failed_product_ids": errors}
     )
+    
+  if not sale:
+    raise HTTPException(status_code=400, detail="No se pudo crear la venta")
   
   created_sale = SaleResponse(
     id= sale.id,

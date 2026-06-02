@@ -25,25 +25,27 @@ class SaleService:
     if not new_sale:
       return None, [], []
     
-    session.add(new_sale)
-    session.flush()
-    
-    for sale_detail in sale_data.sale_details:
-      new_sale_detail = SaleDetailCreate(
-        quantity=sale_detail.quantity,
-        price_at_sale=sale_detail.price_at_sale,
-        id_sale=new_sale.id,
-        id_product=sale_detail.id_product
-      )
+    try:
+      session.add(new_sale)
+      session.flush()
+      
+      for sale_detail in sale_data.sale_details:
+        created_sale = sale_detail_service.create_sale_detail(new_sale.id, sale_detail, session)
 
-      created_sale = sale_detail_service.create_sale_detail(new_sale_detail, session)
+        if created_sale:
+          sale_details.append(created_sale)
+        else:
+          errors.append(sale_detail.id_product)
 
-      if created_sale:
-        sale_details.append(created_sale)
-      else:
-        errors.append(sale_detail.id_product)
+      if errors:
+        session.rollback()
+        return None, [], errors
 
-    session.commit()
-    session.refresh(new_sale)
-    return new_sale, sale_details, errors
+      session.commit()
+      session.refresh(new_sale)
+      return new_sale, sale_details, []
+
+    except Exception as e:
+      session.rollback()
+      return None, [], [0]
   
