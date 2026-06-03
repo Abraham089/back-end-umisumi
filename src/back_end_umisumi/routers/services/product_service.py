@@ -70,4 +70,4 @@ class ProductService:
     product = session.get(Product, product_id)
     if product:
       product.current_stock += quantity
-    session.add(product)
+      session.add(product)

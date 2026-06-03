@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 import os
 
 from src.back_end_umisumi.database.database import create_db_and_tables
-from src.back_end_umisumi.routers import product, category
+from src.back_end_umisumi.routers import product, category, sales, user, food_cart
 
 load_dotenv()
 localhost_url = os.getenv("LOCALHOST")
@@ -33,3 +33,6 @@ app.add_middleware(
 
 app.include_router(category.router)
 app.include_router(product.router)
+app.include_router(sales.router)
+app.include_router(food_cart.router)
+app.include_router(user.router)

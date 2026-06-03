@@ -4,13 +4,18 @@ from typing import Optional, TYPE_CHECKING
 if TYPE_CHECKING:
     from .food_cart import FoodCart
 
-class UserCreate(SQLModel):
-  name: str
-  last_name: str
-  username: str
-  password_hash:str
-  role: str
-  is_active: bool
+class UserBase(SQLModel):
+    name: str
+    last_name: str
+    username: str
+    role: str
+    is_active: bool
+
+class UserCreate(UserBase):
+    password_hash: str
+
+class UserResponse(UserBase):
+    id: int
 
 class UserUpdate(SQLModel):
   id: int

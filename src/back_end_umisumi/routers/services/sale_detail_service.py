@@ -1,4 +1,4 @@
-from sqlmodel import Session, select
+from sqlmodel import Session, select, delete
 from ...database.models.sale_detail import SaleDetail, SaleDetailInSale, SaleDetailCreate
 from ...database.database import save
 from .product_service import ProductService
@@ -31,4 +31,15 @@ class SaleDetailService:
     if not new_sale_detail:
       return None
     return save(session, new_sale_detail)
+  
+  def restore_stock_and_prepare_delete(self, sale_id: int, session: Session):
+    statement = select(SaleDetail).where(SaleDetail.id_sale == sale_id)
+    details = session.exec(statement).all()
+    
+    for detail in details:
+        productService.add_stock(detail.id_product, detail.quantity, session)
+            
+    if details:
+        delete_statement = delete(SaleDetail).where(SaleDetail.id_sale == sale_id)
+        session.exec(delete_statement)
   

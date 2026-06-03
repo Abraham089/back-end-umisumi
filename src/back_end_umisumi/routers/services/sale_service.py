@@ -1,6 +1,6 @@
 from sqlmodel import Session, select
+from ...database.models.sale import Sale, SaleWithDetail, SaleDetailInSale
 from sqlalchemy.orm import selectinload
-from ...database.models.sale import Sale, SaleWithDetail
 from ...database.models.sale_detail import SaleDetailCreate
 from ...database.database import save
 from .sale_detail_service import SaleDetailService
@@ -19,28 +19,38 @@ class SaleService:
     return sale
 
   def create_sale(self, sale_data: SaleWithDetail, session: Session):
-    new_sale = Sale.model_validate(sale_data)
-    sale_details = []
-    errors = []
-
-    if not new_sale:
-      return None, [], []
-    
     try:
+      sale_dict = sale_data.model_dump()
+      details_data = sale_dict.pop("sale_details", [])
+
+      new_sale = Sale.model_validate(sale_dict)
+      sale_details = []
+      errors = []
+      calculated_total_price = 0.0
+
+      if not new_sale:
+        return None, [], []
+      
+
       session.add(new_sale)
       session.flush()
       
-      for sale_detail in sale_data.sale_details:
-        created_sale = sale_detail_service.create_sale_detail(new_sale.id, sale_detail, session)
+      for detail_dict in details_data:
+        detail_schema = SaleDetailInSale(**detail_dict)
+        created_sale_detail = sale_detail_service.create_sale_detail(new_sale.id, detail_schema, session)
 
-        if created_sale:
-          sale_details.append(created_sale)
+        if created_sale_detail:
+          sale_details.append(created_sale_detail)
+          calculated_total_price += created_sale_detail.quantity * created_sale_detail.price_at_sale
         else:
-          errors.append(sale_detail.id_product)
+          errors.append(detail_schema.id_product)
 
       if errors:
         session.rollback()
         return None, [], errors
+      
+      new_sale.total_price = calculated_total_price
+      session.add(new_sale)
 
       session.commit()
       session.refresh(new_sale)
@@ -50,3 +60,11 @@ class SaleService:
       session.rollback()
       return None, [], [0]
   
+  def delete_sale(self, id_sale: int, session: Session):
+    sale_detail_service.restore_stock_and_prepare_delete(id_sale, session)
+    sale_to_delete = self.get_sale(id_sale, session)
+    if not sale_to_delete:
+      return None
+    session.delete(sale_to_delete)
+    session.commit()
+    return id_sale

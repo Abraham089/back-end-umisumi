@@ -9,6 +9,9 @@ class FoodCartCreate(SQLModel):
   name: str
   id_seller: int
 
+class FoodCartResponse(FoodCartCreate):
+    id: int
+
 class FoodCartUpdate(SQLModel):
   id: int
   name: str | None = None
