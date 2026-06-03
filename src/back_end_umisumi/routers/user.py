@@ -15,9 +15,6 @@ user_service = UserService()
 
 @router.post("/", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 def create_new_user(user_data: UserCreate, session: Session = Depends(get_session)) -> UserResponse:
-    """
-    Registra un nuevo usuario en el sistema (vendedor, administrador, etc.).
-    """
     new_user = user_service.create_user(user_data, session)
     
     if not new_user:

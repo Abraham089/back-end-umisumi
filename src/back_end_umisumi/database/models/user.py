@@ -12,7 +12,7 @@ class UserBase(SQLModel):
     is_active: bool
 
 class UserCreate(UserBase):
-    password: str
+    password_hash: str
 
 class UserResponse(UserBase):
     id: int
