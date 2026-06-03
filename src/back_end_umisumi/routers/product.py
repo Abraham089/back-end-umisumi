@@ -43,8 +43,10 @@ async def delete_product_by_id(id_product: int, session: Session = Depends(get_s
       raise HTTPException(status_code=404, detail="No se encontro producto a editar")
    return id_product
 
-@router.put("/", status_code=status.HTTP_204_NO_CONTENT)
+@router.put("/", status_code=status.HTTP_200_OK)
 async def edit_product_by_id(product_data: ProductUpdate, session: Session = Depends(get_session)):
    edited_product = service.edit_product(product_data, session)
    if not edited_product:
       raise HTTPException(status_code=404, detail="No se encontro producto a editar")
+   
+   return edited_product
