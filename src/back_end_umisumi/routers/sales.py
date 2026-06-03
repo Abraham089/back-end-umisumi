@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from starlette import status
+from typing import List
 from ..database.models.sale import SaleWithDetail, SaleResponse
 from .services.sale_service import SaleService
 from sqlmodel import Session
@@ -12,6 +13,11 @@ router = APIRouter(
 )
 
 sale_service = SaleService()
+
+@router.get("/", response_model=List[SaleResponse], status_code=status.HTTP_200_OK)
+async def read_sales(session: Session = Depends(get_session)):
+  sales = sale_service.get_all_sales(session)
+  return sales
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
 async def create_new_sale(new_sale: SaleWithDetail, session: Session = Depends(get_session))-> SaleResponse:
