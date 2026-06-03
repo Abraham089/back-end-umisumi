@@ -41,7 +41,7 @@ class SaleResponse(SQLModel):
     total_price: float
     id_food_cart: int
     sale_details: List[SaleDetailResponse]
-    errors: List[int]
+    errors: List[int] = []
 
 class Sale(SQLModel, table=True):
   id: int | None = Field(default=None, primary_key=True)
