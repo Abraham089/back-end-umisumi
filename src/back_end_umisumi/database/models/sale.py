@@ -45,7 +45,7 @@ class SaleResponse(SQLModel):
 
 class Sale(SQLModel, table=True):
   id: int | None = Field(default=None, primary_key=True)
-  date: datetime = Field(default_factory=datetime.utcnow)
+  date: datetime | None = Field(default_factory=datetime.utcnow)
   total_price: float | None = Field(default=0.0)
   id_food_cart: int = Field(foreign_key="foodcart.id")
   food_cart: "FoodCart" = Relationship(back_populates="sales")

@@ -42,7 +42,7 @@ async def create_new_sale(new_sale: SaleWithDetail, session: Session = Depends(g
 
   return created_sale
 
-@router.delete("/")
+@router.delete("/{id_sale}", status_code=status.HTTP_200_OK)
 def delete_sale_by_id(id_sale: int, session: Session = Depends(get_session)):
   deleted_sale = sale_service.delete_sale(id_sale, session)
   if not deleted_sale:

@@ -58,6 +58,7 @@ class SaleService:
 
     except Exception as e:
       session.rollback()
+      print(f"El error real es: {e}")
       return None, [], [0]
   
   def delete_sale(self, id_sale: int, session: Session):
