@@ -1,5 +1,6 @@
 from sqlmodel import Session, select
 from ...database.models.sale import Sale, SaleWithDetail, SaleDetailInSale
+from sqlalchemy.orm import selectinload
 from ...database.models.sale_detail import SaleDetailCreate
 from ...database.database import save
 from .sale_detail_service import SaleDetailService
@@ -8,7 +9,7 @@ sale_detail_service = SaleDetailService()
 
 class SaleService:
   def get_all_sales(self, session: Session):
-    sales = select(Sale)
+    sales = select(Sale).options(selectinload(Sale.sale_details))
     return session.exec(sales).all()
 
   def get_sale(self, id_sale: int, session: Session):
